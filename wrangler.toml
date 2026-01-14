@@ -1,0 +1,29 @@
+name = "gh-release-telegram-bot"
+main = "src/worker.js"
+compatibility_date = "2024-08-01"
+workers_dev = true
+
+[triggers]
+# Poll every 15 minutes (96 invocations/day vs 288 at 5min)
+crons = ["*/15 * * * *"]
+
+[vars]
+# Comma-separated list of allowed repositories in owner/repo form
+# e.g. "openai/codex"
+ALLOWED_REPOS = "openai/codex"
+
+# Optional: set to "1" during local dev to skip signature verification
+DEV_NO_VERIFY = "0"
+
+# The following are provided at deploy-time via `wrangler secret put`
+# TELEGRAM_BOT_TOKEN = ""
+# TELEGRAM_CHAT_ID = ""
+# GITHUB_WEBHOOK_SECRET = ""
+# TELEGRAM_WEBHOOK_SECRET = ""  # used to validate Telegram webhook requests
+# Optional GitHub token for polling (higher rate limits)
+# GITHUB_TOKEN = ""
+
+[[kv_namespaces]]
+binding = "SUBSCRIPTIONS"
+# Temporary placeholder to satisfy Wrangler validation; will be replaced below.
+id = "2a3962b51e5948238ad77143c6bc99a3"
